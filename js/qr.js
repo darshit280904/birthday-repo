@@ -5,10 +5,20 @@
 
 (function () {
   /* ---- CONFIG ---- */
-  // Deployed GitHub Pages link:
-  const SURPRISE_URL =
-    window.SURPRISE_URL_OVERRIDE ||
-    "https://darshit280904.github.io/birthday-repo/surprise.html";
+  // Determine URL: if running on a live domain (like vercel.app), use that domain's surprise.html!
+  let computedUrl = "https://birthday-repo-rj9q.vercel.app/surprise.html";
+  if (typeof window !== "undefined" && window.location) {
+    if (window.location.hostname && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+      // Running on deployed domain (e.g. birthday-repo-rj9q.vercel.app)
+      const basePath = window.location.pathname.replace(/\/index\.html$/i, "").replace(/\/$/, "");
+      computedUrl = window.location.origin + basePath + "/surprise.html";
+    } else {
+      // Running on localhost/desktop: default to the live Vercel URL so scanning with phone opens the live site!
+      computedUrl = "https://birthday-repo-rj9q.vercel.app/surprise.html";
+    }
+  }
+
+  const SURPRISE_URL = window.SURPRISE_URL_OVERRIDE || computedUrl;
 
   /* ---- Generate QR with qr-code-styling ---- */
   const qrCode = new QRCodeStyling({
@@ -48,13 +58,17 @@
 
   qrCode.append(document.getElementById("qr-code-container"));
 
-  /* ---- Glow effect on canvas after render ---- */
+  /* ---- Glow effect on canvas after render & sync open button ---- */
   setTimeout(() => {
     const canvas = document.querySelector("#qr-code-container canvas");
     if (canvas) {
       canvas.style.borderRadius = "16px";
       canvas.style.boxShadow = "0 0 40px rgba(217,163,143,0.4)";
       canvas.style.background = "rgba(255,255,255,0.9)";
+    }
+    const openBtn = document.querySelector(".open-btn");
+    if (openBtn) {
+      openBtn.href = SURPRISE_URL;
     }
   }, 300);
 })();

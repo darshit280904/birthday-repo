@@ -8,57 +8,57 @@
  */
 const CONFIG = {
   // --- Names ---
-  HER_NAME: "Mia",
-  MY_NAME:  "Alex",
-  NICKNAME: "my love",
+  HER_NAME: "Shruti",
+  MY_NAME:  "Darshit",
+  NICKNAME: "my Shrutu",
 
   // --- Dates ---
-  BIRTHDAY_DATE:          "1 January 2000",   // Display string on hero
-  RELATIONSHIP_START_DATE: "2022-06-15",       // ISO format YYYY-MM-DD for counter
+  BIRTHDAY_DATE:          "Happy Birthday, My Love", // Display string on hero
+  RELATIONSHIP_START_DATE: "2023-01-01",              // ISO format YYYY-MM-DD for counter
 
   // --- Main birthday message (shown in love letter) ---
-  BIRTHDAY_MESSAGE: `My dearest Mia,
+  BIRTHDAY_MESSAGE: `My dearest Shruti,
 
-On every ordinary day, you make everything extraordinary. Your laugh is my favourite sound, your smile my favourite sight, and your love is the greatest gift I have ever known.
+Do you remember when our daily work hours at Pixerfect were done, and we would escape for those long drives together? Those quiet roads, the breeze, the laughter, and you sitting right beside me — those became our golden memories that I hold closest to my heart.
 
-Today, the world is a little more beautiful because you are in it. I am endlessly grateful that our paths crossed, and I will spend every day forward making sure you feel as cherished as you make me feel.
+From the very beginning, you weren't just someone special — you became my world. The moment we came into a relationship, my heart made its eternal decision: I want this girl as my wife, as my permanent life partner, forever and always.
 
-Happy Birthday, my love. Here's to you — to your dreams, your joy, and all the magic you carry within you.
+Happy Birthday, my love. Thank you for filling my life with so much happiness, warmth, and peace. Today, tomorrow, and through every chapter of our lives, I promise to cherish and love you endlessly.
 
-With every heartbeat,`,
+Forever yours with all my heart,`,
 
   // --- 13 Reasons I Love You ---
   REASONS: [
-    "The way your eyes light up when you laugh 😄",
-    "How you make every room feel warmer just by being in it 🌸",
-    "Your kindness — it flows out of you so naturally 💛",
-    "The way you hum when you're focused ✨",
-    "How you always know the right thing to say 🕊️",
-    "Your courage — you face everything with quiet strength 🦋",
-    "The way you care for the people you love, deeply and completely 💖",
-    "Your laugh — it is the most beautiful sound in the world 🎵",
-    "How you find beauty in small things nobody else notices 🌿",
-    "The way you make me feel like the luckiest person alive 🌟",
-    "Your passion — whatever you do, you give it your whole heart 🔥",
-    "How your hugs feel like home 🏡",
-    "Every single little thing about you, that makes you, you 🩷",
+    "The way your sweet smile lit up my day back at Pixerfect 🌸",
+    "Those unforgettable long drives with you after work hours 🚗✨",
+    "The quiet peace I feel whenever you are holding my hand 🕊️",
+    "Your pure, caring heart that makes everyone around you happy 💛",
+    "The moment I looked into your eyes and knew: she is my future wife 💍",
+    "Your genuine laugh that turns any ordinary day into magic 🎵",
+    "How supportive and understanding you are in everything I do 💖",
+    "The cute, silly little moments only the two of us share 🥰",
+    "How we turn simple car rides into our most golden memories 🌟",
+    "Your warm hugs that feel like the safest home in the world 🏡",
+    "The strength, comfort, and peace you bring into my life 🔥",
+    "Knowing that I get you as my permanent life partner forever 💕",
+    "Every single little thing about you, Shruti — I love you unconditionally 🩷",
   ],
 
   // --- Captions for each of the 12 photos + 1 video ---
   CAPTIONS: [
-    "The beginning of everything ✨",
-    "My favourite smile 🌸",
-    "Adventures with you 🌍",
-    "Golden hour with my love 🌅",
-    "This moment, forever 🎞️",
-    "Laughing until it hurts 😂",
-    "Quiet mornings ☕",
-    "Every day, better 💛",
-    "My whole heart 🩷",
-    "Here with you 🌿",
-    "Spontaneous & wonderful 🎉",
-    "My favourite person 🌺",
-    "A little moment we captured 🎬",   // ← video slide caption
+    "Where our story began at Pixerfect ✨",
+    "My favourite smile in the world 🌸",
+    "Those long drives after work hours 🚗",
+    "Golden memories with my girl 🌅",
+    "The moment I knew you were the one 💍",
+    "Laughing together, always 😂",
+    "My safe place, my peace ☕",
+    "Every drive with you is my favourite journey 💛",
+    "My whole heart, my Shruti 🩷",
+    "Peaceful moments with you 🌿",
+    "My life partner, my future wife 🌺",
+    "Permanent love, forever & always 💕",
+    "Our sweet little video moment 🎬",   // ← video slide caption
   ],
 
   // --- Media: 12 photos + 1 video (auto-detected by extension) ---
@@ -68,16 +68,15 @@ With every heartbeat,`,
 
   // --- Timeline milestones ---
   TIMELINE: [
-    { date: "June 2022",     desc: "The day we first met 🌸" },
-    { date: "July 2022",     desc: "Our very first date ✨" },
-    { date: "September 2022", desc: "Made it official 💕" },
-    { date: "December 2022", desc: "First trip together 🌍" },
-    { date: "June 2023",     desc: "One year of us 🎉" },
-    { date: "Today",         desc: "Your special birthday 🎂" },
+    { date: "At Pixerfect",    desc: "Where our beautiful story began in the office 🏢🌸" },
+    { date: "Evening Drives",  desc: "Long drives after work hours — our golden memories 🚗✨" },
+    { date: "My Forever Choice", desc: "Decided you are my wife & permanent life partner 💍💕" },
+    { date: "Unbreakable Bond", desc: "Every laugh, drive, and conversation making us stronger 🌿" },
+    { date: "Today",           desc: "Celebrating my gorgeous Shruti's birthday! 🎂🎉" },
   ],
 
   // --- Secret message ---
-  SECRET_MESSAGE: "You are, without a doubt, my favourite person who has ever existed. I love you more than words could ever hold. 🩷",
+  SECRET_MESSAGE: "Shruti, from our days at Pixerfect and our late evening drives, to this very second — my decision has never wavered. You are my permanent person, my future wife, and my entire universe. I love you endlessly! 💍🩷",
 
   // --- Music path (fail-gracefully if missing) ---
   MUSIC_PATH: "./assets/music/song.mp3",
