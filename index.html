@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFD8C2" />
+  <meta name="description" content="Something special is waiting for you..." />
+  <title>✨ Something Special</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤍</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- QR Code Styling -->
+  <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+
+  <style>
+    /* ============================================
+       CSS VARIABLES — DESIGN SYSTEM
+    ============================================ */
+    :root {
+      --off-white:   #FFF8F3;
+      --cream:       #FDEFE4;
+      --peach:       #FFD8C2;
+      --soft-peach:  #FFC9B0;
+      --blush-rose:  #F7C6C7;
+      --warm-sand:   #EBD9CC;
+      --deep-brown:  #5A4038;
+      --rose-gold:   #D9A38F;
+      --text-light:  #8C6B61;
+      --glass-bg:    rgba(255,255,255,0.45);
+      --glass-border:rgba(255,255,255,0.65);
+      --shadow-soft: 0 8px 40px rgba(217,163,143,0.22);
+
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-script:  'Dancing Script', cursive;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--off-white);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      position: relative;
+    }
+
+    /* ---- Gradient mesh background ---- */
+    .bg-mesh {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, #FFD8C2 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 80% 70%, #F7C6C7 0%, transparent 70%),
+        radial-gradient(ellipse 70% 70% at 50% 50%, #FDEFE4 0%, transparent 100%);
+      animation: meshMove 12s ease-in-out infinite alternate;
+    }
+    @keyframes meshMove {
+      0%   { background-position: 20% 30%, 80% 70%, 50% 50%; }
+      100% { background-position: 25% 35%, 75% 65%, 52% 52%; }
+    }
+
+    /* ---- Noise grain overlay ---- */
+    .grain {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    /* ---- Main card ---- */
+    .qr-card {
+      position: relative; z-index: 2;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 48px 40px 44px;
+      text-align: center;
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      box-shadow: var(--shadow-soft), 0 0 0 1px rgba(255,255,255,0.4) inset;
+      max-width: 420px;
+      width: calc(100vw - 40px);
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--deep-brown);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-family: var(--font-script);
+      font-size: 1.05rem;
+      color: var(--text-light);
+      margin-bottom: 36px;
+    }
+
+    /* ---- QR wrapper with pulse ring ---- */
+    .qr-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 230px; height: 230px;
+      border-radius: 28px;
+      border: 2px solid var(--soft-peach);
+      animation: pulseRing 2.4s ease-out infinite;
+    }
+    .pulse-ring:nth-child(2) { animation-delay: 0.8s; }
+    .pulse-ring:nth-child(3) { animation-delay: 1.6s; }
+
+    @keyframes pulseRing {
+      0%   { transform: scale(1);    opacity: 0.7; }
+      100% { transform: scale(1.35); opacity: 0;   }
+    }
+
+    #qr-code-container {
+      position: relative; z-index: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(217,163,143,0.35), 0 0 0 4px rgba(255,255,255,0.8);
+    }
+    #qr-code-container canvas,
+    #qr-code-container img { display: block; }
+
+    .scan-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+    .scan-hint svg { opacity: 0.6; }
+
+    /* ---- Open button (for desktop) ---- */
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--soft-peach) 0%, var(--blush-rose) 100%);
+      color: white;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 20px rgba(255,201,176,0.5);
+      text-decoration: none;
+    }
+    .open-btn:hover {
+      transform: scale(1.04) translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255,201,176,0.6);
+    }
+    .open-btn:active { transform: scale(0.97); }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: 11px;
+      color: var(--rose-gold);
+      opacity: 0.7;
+      font-family: var(--font-script);
+      font-size: 14px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .qr-card, .pulse-ring { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="qr-card" role="main">
+    <p class="eyebrow">🤍 &nbsp; For you, with love</p>
+    <h1>Something special<br>is waiting for you</h1>
+    <p class="subtitle">Scan me to open your surprise ✨</p>
+
+    <div class="qr-wrapper" aria-label="QR Code to birthday surprise">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div id="qr-code-container"></div>
+    </div>
+
+    <p class="scan-hint">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/>
+        <path d="M12 8v4l3 3"/>
+      </svg>
+      Point your camera at the code
+    </p>
+
+    <a href="./surprise.html" class="open-btn" aria-label="Open the birthday surprise page directly">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21.7C5.6 15.3 2 11.3 2 8a10 10 0 0 1 20 0c0 3.3-3.6 7.3-10 13.7z"/>
+        <circle cx="12" cy="8" r="3"/>
+      </svg>
+      Open on this device
+    </a>
+
+    <p class="footer-note">Made with love 🩷</p>
+  </main>
+
+  <script src="./js/qr.js"></script>
+</body>
+</html>

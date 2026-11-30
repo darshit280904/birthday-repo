@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFD8C2" />
+
+  <!-- SEO & Social -->
+  <title>Happy Birthday, My Love 🩷</title>
+  <meta name="description" content="A special birthday surprise, made with love just for you." />
+  <meta property="og:title" content="Happy Birthday, My Love 🩷" />
+  <meta property="og:description" content="Something magical is waiting for you..." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Favicon: heart emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩷</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Lenis smooth scroll -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Howler -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+
+  <!-- canvas-confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- Typed.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
+
+  <!-- tsParticles -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+
+  <!-- vanilla-tilt -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       AMBIENT BACKGROUND
+  ============================================================ -->
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="tsparticles" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       PRELOADER
+  ============================================================ -->
+  <div id="preloader" role="status" aria-label="Loading your surprise...">
+    <div class="preloader-heart" aria-hidden="true">🩷</div>
+    <p class="preloader-text">Loading your surprise…</p>
+    <div class="preloader-bar-wrap" aria-hidden="true">
+      <div class="preloader-bar" id="preloader-bar"></div>
+    </div>
+    <p class="preloader-pct" id="preloader-pct" aria-live="polite">0%</p>
+  </div>
+
+  <!-- ============================================================
+       SECTION 0 — INTRO OVERLAY
+  ============================================================ -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Birthday surprise introduction">
+    <div class="pulsing-heart" aria-hidden="true">🩷</div>
+    <h2 id="intro-title">Something beautiful<br>was made just for you</h2>
+    <p class="script-text" id="intro-sub">Your heart is about to smile…</p>
+    <button class="btn-primary" id="intro-btn" aria-label="Open your birthday surprise">
+      <span>✨</span> Tap to open your surprise
+    </button>
+  </div>
+
+  <!-- ============================================================
+       MUSIC PLAYER
+  ============================================================ -->
+  <button class="music-btn" id="music-btn" aria-label="Toggle music" title="Toggle music">
+    <div class="eq-bars" aria-hidden="true">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+  </button>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main id="main-content">
+
+    <!-- SECTION 1 — HERO -->
+    <section class="section" id="hero" aria-label="Birthday greeting">
+      <span class="section-label" aria-hidden="true">01 / 09</span>
+      <canvas id="three-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow" id="hero-eyebrow" aria-hidden="true">
+          <span class="line"></span>
+          <span>With all my love</span>
+          <span class="line"></span>
+        </div>
+
+        <h1 class="heading-xl hero-title" id="hero-title" aria-label="Happy Birthday">
+          <!-- JS splits into .char spans -->
+        </h1>
+
+        <p class="hero-subtitle" id="hero-subtitle"></p>
+        <p class="hero-date"    id="hero-date"></p>
+      </div>
+
+      <div class="hero-scroll-hint" id="scroll-hint" aria-hidden="true">
+        <div class="arrow"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — GIFT BOX -->
+    <section class="section" id="gift-section" aria-label="Interactive gift box">
+      <span class="section-label" aria-hidden="true">02 / 09</span>
+      <p class="eyebrow" id="gift-eyebrow">A little something…</p>
+      <h2 class="heading-lg" id="gift-heading">Your gift is waiting</h2>
+      <p id="gift-subtext">Click the box to unwrap it, beautiful</p>
+      <canvas id="gift-canvas" aria-label="3D gift box — click to open"></canvas>
+      <button class="btn-primary" id="gift-btn" style="margin-top:16px;">
+        🎁 &nbsp;Open your gift
+      </button>
+    </section>
+
+    <!-- SECTION 3 — BIRTHDAY CAKE -->
+    <section class="section" id="cake-section" aria-label="Birthday cake">
+      <span class="section-label" aria-hidden="true">03 / 09</span>
+      <p class="eyebrow">Make a wish ✨</p>
+      <h2 class="heading-lg" id="cake-heading">Happy Birthday!</h2>
+
+      <div class="cake-wrap" id="cake-wrap">
+        <!-- SVG Cake injected by JS -->
+      </div>
+
+      <p class="wish-text" id="wish-text"></p>
+
+      <div class="cake-controls">
+        <button class="btn-primary" id="wish-btn">🕯️ &nbsp;Make a wish</button>
+        <button class="btn-glass"   id="blow-btn" style="display:none;" aria-label="Blow the candles">
+          💨 &nbsp;Blow the candles
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 4 — MEMORIES GALLERY -->
+    <section class="section" id="memories-section" aria-label="Our memories gallery">
+      <span class="section-label" aria-hidden="true">04 / 09</span>
+      <p class="eyebrow">Our story, in pictures</p>
+      <h2 class="heading-lg">Beautiful Memories</h2>
+
+      <!-- Swiper Carousel -->
+      <div class="swiper memories-swiper" id="memories-swiper" aria-label="Photo gallery carousel">
+        <div class="swiper-wrapper" id="swiper-wrapper">
+          <!-- Polaroid slides injected by JS -->
+        </div>
+        <div class="swiper-pagination" aria-hidden="true"></div>
+      </div>
+
+      <!-- Marquee strip -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track">
+          <!-- Thumbnails injected by JS (duplicated for seamless loop) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 — LOVE LETTER -->
+    <section class="section" id="letter-section" aria-label="Love letter">
+      <span class="section-label" aria-hidden="true">05 / 09</span>
+      <p class="eyebrow">From my heart to yours</p>
+      <h2 class="heading-lg">A letter for you</h2>
+
+      <!-- Envelope -->
+      <div class="envelope-scene" id="envelope-scene" role="button" tabindex="0"
+           aria-label="Click to open your love letter">
+        <div class="envelope" id="envelope">
+          <div class="env-body">
+            <!-- V-shape flap top -->
+            <div class="env-flap">
+              <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <polygon points="0,0 360,0 180,110" fill="url(#flapGrad)"/>
+                <defs>
+                  <linearGradient id="flapGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%"  stop-color="#FFD8C2"/>
+                    <stop offset="100%" stop-color="#F7C6C7"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <!-- Bottom V shapes (decorative) -->
+            <svg style="position:absolute;bottom:0;left:0;width:100%;height:55%"
+                 viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <polygon points="0,160 180,50 360,160" fill="url(#botGrad)" opacity="0.4"/>
+              <defs>
+                <linearGradient id="botGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%"  stop-color="#EBD9CC"/>
+                  <stop offset="100%" stop-color="#FFD8C2"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="env-seal" aria-hidden="true">💌</div>
+          <div class="env-paper" id="env-paper-preview">
+            <span style="font-family:var(--font-script);color:var(--accent-gold);font-size:1.1rem;">
+              To my love…
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="open-letter-btn" style="margin-top: -16px;">
+        💌 &nbsp;Open my letter
+      </button>
+
+      <!-- Full letter revealed below -->
+      <div id="full-letter" role="article" aria-label="Love letter contents">
+        <span id="typed-letter"></span>
+        <span class="letter-sign" id="letter-sign"></span>
+      </div>
+    </section>
+
+    <!-- SECTION 6 — 13 REASONS -->
+    <section class="section" id="reasons-section" aria-label="13 reasons I love you">
+      <span class="section-label" aria-hidden="true">06 / 09</span>
+      <p class="eyebrow">Flip each card 🩷</p>
+      <h2 class="heading-lg">13 Reasons I Love You</h2>
+      <div class="reasons-grid" id="reasons-grid">
+        <!-- Cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 7 — COUNTER & TIMELINE -->
+    <section class="section" id="counter-section" aria-label="Days together and our timeline">
+      <span class="section-label" aria-hidden="true">07 / 09</span>
+      <p class="eyebrow">Our journey</p>
+      <h2 class="heading-lg" id="counter-heading">Every day with you is a gift</h2>
+
+      <div class="counter-row" id="counter-row" role="region" aria-label="Time together counter">
+        <div class="counter-box">
+          <div class="counter-num" id="cnt-days">0</div>
+          <div class="counter-label">Days</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="cnt-hours">0</div>
+          <div class="counter-label">Hours</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="cnt-minutes">0</div>
+          <div class="counter-label">Minutes</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="cnt-seconds">0</div>
+          <div class="counter-label">Seconds</div>
+        </div>
+      </div>
+
+      <h3 class="heading-md" style="margin-top:40px; text-align:center; font-style:italic; font-weight:300;">
+        Our milestones
+      </h3>
+      <div class="timeline" id="timeline" role="list">
+        <!-- Items injected by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 8 — SURPRISE BUTTONS -->
+    <section class="section" id="surprise-section" aria-label="Interactive surprises">
+      <span class="section-label" aria-hidden="true">08 / 09</span>
+      <p class="eyebrow">Just for fun 🎉</p>
+      <h2 class="heading-lg">More Surprises for You</h2>
+      <p class="script-text" style="margin-top:-8px;">Press each button to unlock something sweet</p>
+
+      <div class="surprise-grid" role="group" aria-label="Surprise buttons">
+        <button class="surprise-btn" id="btn-hug"    aria-label="Send a hug">🤗 &nbsp;Send a hug</button>
+        <button class="surprise-btn" id="btn-kiss"   aria-label="Tap for a kiss">💋 &nbsp;Tap for a kiss</button>
+        <button class="surprise-btn" id="btn-star"   aria-label="Wish upon a star">⭐ &nbsp;Wish upon a star</button>
+        <button class="surprise-btn" id="btn-coupon" aria-label="Your birthday coupon">🎟️ &nbsp;Your birthday coupon</button>
+        <button class="surprise-btn" id="btn-secret" aria-label="A secret message">🤫 &nbsp;A secret message</button>
+      </div>
+
+      <!-- Secret message reveal -->
+      <div id="secret-reveal" style="display:none; margin-top:32px; max-width:480px; text-align:center;">
+        <p class="glass-card" style="padding:28px 32px; font-family:var(--font-script); font-size:1.25rem; color:var(--deep-brown); line-height:1.8;" id="secret-text"></p>
+      </div>
+    </section>
+
+    <!-- SECTION 9 — FINAL -->
+    <section class="section" id="final-section" aria-label="Final message">
+      <span class="section-label" style="color:rgba(255,255,255,0.5);" aria-hidden="true">09 / 09</span>
+      <p class="eyebrow" style="color:rgba(255,255,255,0.7);">Always &amp; forever</p>
+      <h2 class="heading-xl" id="final-title"></h2>
+      <p class="script-text" id="final-sub"></p>
+      <p class="sub-sign"    id="final-sign"></p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-top:16px;">
+        <button class="btn-glass" id="replay-btn" style="background:rgba(255,255,255,0.3); border-color:rgba(255,255,255,0.5); color:white;">
+          🔄 &nbsp;Replay the surprise
+        </button>
+        <button class="btn-glass" id="final-confetti-btn" style="background:rgba(255,255,255,0.3); border-color:rgba(255,255,255,0.5); color:white;">
+          🎉 &nbsp;More confetti!
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       SITE FOOTER (with Easter egg heart)
+  ============================================================ -->
+  <footer class="site-footer" id="final-section" role="contentinfo">
+    <span id="footer-heart" role="button" tabindex="0"
+          aria-label="Hidden surprise — tap 5 times for fireworks">🩷</span>
+    <span> Made with love</span>
+  </footer>
+
+  <!-- ============================================================
+       LIGHTBOX
+  ============================================================ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+    <div class="lightbox-img-wrap">
+      <button class="lb-close" id="lb-close" aria-label="Close lightbox">&times;</button>
+      <img id="lb-img" src="" alt="" />
+      <p class="lb-caption" id="lb-caption"></p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       COUPON MODAL
+  ============================================================ -->
+  <div id="coupon-modal" role="dialog" aria-modal="true" aria-label="Birthday coupon">
+    <div class="coupon-card">
+      <p style="font-size:36px; margin-bottom:4px;">🎟️</p>
+      <h3 class="coupon-title">Birthday Coupon</h3>
+      <p class="coupon-valid">Valid for: All of eternity</p>
+      <ul class="coupon-items">
+        <li>🌹 One romantic dinner date</li>
+        <li>🤗 One long, warm hug (minimum 60 sec)</li>
+        <li>💆 One back massage on demand</li>
+        <li>🍿 One movie night, your choice</li>
+        <li>💖 Unlimited love, always</li>
+      </ul>
+      <button class="btn-primary" id="coupon-close" aria-label="Close coupon">
+        Keep this safe 💌
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="./js/three-scene.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
