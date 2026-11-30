@@ -5,11 +5,10 @@
 
 (function () {
   /* ---- CONFIG ---- */
-  // Override SURPRISE_URL with your deployed URL after hosting, e.g.:
-  // const SURPRISE_URL = "https://your-site.netlify.app/surprise.html";
+  // Deployed GitHub Pages link:
   const SURPRISE_URL =
     window.SURPRISE_URL_OVERRIDE ||
-    (window.location.origin + window.location.pathname.replace("index.html", "") + "surprise.html");
+    "https://darshit280904.github.io/birthday-repo/surprise.html";
 
   /* ---- Generate QR with qr-code-styling ---- */
   const qrCode = new QRCodeStyling({
